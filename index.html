@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diet & Nutrition - Interactive Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8fafc; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .card { background: white; border-radius: 1rem; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); transition: transform 0.2s; }
+        .card:hover { transform: translateY(-2px); }
+        .gradient-header { background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%); }
+        .nutrient-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+        .drop-zone { border: 2px dashed #cbd5e1; min-height: 50px; border-radius: 0.5rem; transition: background 0.3s; }
+        .drop-zone.active { background: #f1f5f9; border-color: #3b82f6; }
+        .draggable { cursor: grab; padding: 0.5rem; background: #3b82f6; color: white; border-radius: 0.25rem; margin: 0.25rem; user-select: none; }
+        .draggable:active { cursor: grabbing; }
+        .strikethrough { text-decoration: line-through; color: #94a3b8; }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <!-- Header Section -->
+    <header class="gradient-header text-white rounded-2xl p-8 mb-8 text-center shadow-lg">
+        <h1 class="text-4xl font-bold mb-2">DIET & NUTRITION</h1>
+        <div class="mt-4 flex flex-wrap justify-center gap-4 text-sm font-medium">
+            <span class="bg-white/20 px-3 py-1 rounded-full"><i class="fas fa-check-circle mr-1"></i> Balanced Diet</span>
+            <span class="bg-white/20 px-3 py-1 rounded-full"><i class="fas fa-apple-alt mr-1"></i> Nutrients</span>
+            <span class="bg-white/20 px-3 py-1 rounded-full"><i class="fas fa-weight mr-1"></i> Health & BMI</span>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto space-y-12">
+
+        <!-- Starter Section -->
+        <section class="card p-6 border-l-8 border-emerald-500">
+            <h2 class="text-2xl font-bold text-emerald-700 mb-4"><i class="fas fa-play-circle mr-2"></i>Starter: Breakfast Check</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <p class="mb-4 text-gray-700 italic">Think about what you had for breakfast this morning...</p>
+                    <ul class="list-disc ml-6 space-y-2 text-gray-600">
+                        <li>What food groups made up your meal?</li>
+                        <li>Was it healthy or unhealthy? Explain why.</li>
+                        <li>What could you change to improve it?</li>
+                    </ul>
+                </div>
+                <div class="bg-emerald-50 p-4 rounded-lg border border-emerald-100">
+                    <label class="block text-sm font-semibold text-emerald-800 mb-2">Note your thoughts here:</label>
+                    <textarea class="w-full p-3 rounded border border-emerald-200 focus:ring-2 focus:ring-emerald-500 outline-none" rows="3" placeholder="e.g., I had cereal which is mostly carbohydrates..."></textarea>
+                </div>
+            </div>
+        </section>
+
+        <!-- Balanced Diet Content -->
+        <section class="space-y-6">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold text-slate-800">What is a Balanced Diet?</h2>
+                <div class="h-1 w-24 bg-blue-500 mx-auto mt-2 rounded-full"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-6 items-center">
+                <div class="card p-6">
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        A <strong>diet</strong> is the usual food an individual eats. It is critical to your health. 
+                        A diet with the right proportion of the different food nutrients is known as a <strong>balanced diet</strong>.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 mt-4">
+                        <div class="bg-red-50 p-3 rounded border border-red-100">
+                            <span class="block text-red-600 font-bold">Malnutrition</span>
+                            <span class="text-xs text-gray-500">Result of too little nutrients</span>
+                        </div>
+                        <div class="bg-orange-50 p-3 rounded border border-orange-100">
+                            <span class="block text-orange-600 font-bold">Obesity</span>
+                            <span class="text-xs text-gray-500">Result of too many nutrients</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Food Pyramid Visualization -->
+                <div class="bg-white p-6 rounded-2xl shadow-inner border border-slate-100 flex flex-col items-center">
+                    <h3 class="font-bold text-slate-700 mb-4">The Food Pyramid Guide</h3>
+                    
+                    <svg viewBox="0 0 400 350" class="w-full max-w-sm drop-shadow-md">
+                        <!-- Bottom Layer: Grains (Carbohydrates) -->
+                        <path d="M 20 340 L 380 340 L 335 260 L 65 260 Z" fill="#10b981" />
+                        <text x="200" y="315" fill="white" font-size="13" font-weight="bold" text-anchor="middle">Carbohydrates (Grains) - 30%</text>
+                        
+                        <!-- Second Layer: Fruits & Vegetables -->
+                        <path d="M 65 260 L 335 260 L 290 180 L 110 180 Z" fill="#f59e0b" />
+                        <text x="200" y="235" fill="white" font-size="13" font-weight="bold" text-anchor="middle">Vitamins, Minerals & Fibre</text>
+                        <text x="200" y="250" fill="white" font-size="11" text-anchor="middle">(Fruits & Veggies)</text>
+                        
+                        <!-- Third Layer: Proteins & Dairy -->
+                        <path d="M 110 180 L 290 180 L 245 100 L 155 100 Z" fill="#8b5cf6" />
+                        <text x="200" y="150" fill="white" font-size="13" font-weight="bold" text-anchor="middle">Proteins & Calcium</text>
+                        <text x="200" y="165" fill="white" font-size="11" text-anchor="middle">(Meat, Eggs, Milk)</text>
+                        
+                        <!-- Top Layer: Fats & Sugars -->
+                        <path d="M 155 100 L 245 100 L 200 20 Z" fill="#ef4444" />
+                        <text x="200" y="75" fill="white" font-size="13" font-weight="bold" text-anchor="middle">Fats, Oils & Sugar</text>
+                        <text x="200" y="90" fill="white" font-size="11" text-anchor="middle">(Eat Sparingly)</text>
+                    </svg>
+
+                    <p class="mt-4 text-sm text-gray-500 italic text-center">Relative amounts of nutrients for a healthy balance.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Nutrient Library -->
+        <section>
+            <h2 class="text-2xl font-bold text-slate-800 mb-6"><i class="fas fa-microscope mr-2 text-blue-500"></i>Nutrient Reference Table</h2>
+            <div class="overflow-x-auto card">
+                <table class="w-full text-left border-collapse">
+                    <thead class="bg-slate-50 border-b border-slate-200 text-slate-600">
+                        <tr>
+                            <th class="p-4 font-bold">Nutrient</th>
+                            <th class="p-4 font-bold">Function</th>
+                            <th class="p-4 font-bold">Food Source</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-gray-700">
+                        <tr>
+                            <td class="p-4 font-semibold text-blue-600">Carbohydrate</td>
+                            <td class="p-4">Provides energy</td>
+                            <td class="p-4">Pasta, cereal, potatoes, bread, rice</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 font-semibold text-blue-600">Protein</td>
+                            <td class="p-4">For growth and repair</td>
+                            <td class="p-4">Fish, meat, eggs, beans, pulses, dairy</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 font-semibold text-blue-600">Fats and Oils</td>
+                            <td class="p-4">Store of energy and insulation</td>
+                            <td class="p-4">Butter, oil, cheese, nuts</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 font-semibold text-blue-600">Vitamins</td>
+                            <td class="p-4">Health maintenance (C: Skin, D: Calcium uptake)</td>
+                            <td class="p-4">Fruits, vegetables, dairy</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 font-semibold text-blue-600">Minerals</td>
+                            <td class="p-4">Iron (Blood), Calcium (Bones/Teeth)</td>
+                            <td class="p-4">Liver, milk, salt</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 font-semibold text-blue-600">Fibre</td>
+                            <td class="p-4">Keep large intestines working (frees bowels)</td>
+                            <td class="p-4">Vegetables, bran, cereal</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 font-semibold text-blue-600">Water</td>
+                            <td class="p-4">To hydrate the body</td>
+                            <td class="p-4">Fruits, water, milk, juice</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Malnutrition vs Obesity -->
+        <section class="grid md:grid-cols-2 gap-8">
+            <div class="card p-6 border-t-4 border-red-400">
+                <h3 class="text-xl font-bold text-red-700 mb-4">Deficiency Diseases</h3>
+                <div class="space-y-4 text-sm text-gray-700">
+                    <div class="flex items-start gap-3 bg-red-50 p-2 rounded">
+                        <i class="fas fa-exclamation-triangle mt-1 text-red-500"></i>
+                        <span><strong>Kwashiorkor:</strong> Protein deficiency (swollen belly)</span>
+                    </div>
+                    <div class="flex items-start gap-3 bg-red-50 p-2 rounded">
+                        <i class="fas fa-tint mt-1 text-red-500"></i>
+                        <span><strong>Anaemia:</strong> Iron deficiency (too few red blood cells)</span>
+                    </div>
+                    <div class="flex items-start gap-3 bg-red-50 p-2 rounded">
+                        <i class="fas fa-lemon mt-1 text-red-500"></i>
+                        <span><strong>Scurvy:</strong> Vitamin C deficiency (bleeding gums)</span>
+                    </div>
+                    <div class="flex items-start gap-3 bg-red-50 p-2 rounded">
+                        <i class="fas fa-walking mt-1 text-red-500"></i>
+                        <span><strong>Rickets:</strong> Vitamin D deficiency (bowed legs)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card p-6 border-t-4 border-orange-400">
+                <h3 class="text-xl font-bold text-orange-700 mb-4">Health Risks of Obesity</h3>
+                <p class="text-sm text-gray-600 mb-4">Excessive energy intake is stored as fat. Obesity can lead to:</p>
+                <div class="grid grid-cols-2 gap-2 text-sm">
+                    <span class="bg-orange-50 p-2 rounded border border-orange-100 text-orange-800">Heart Attacks</span>
+                    <span class="bg-orange-50 p-2 rounded border border-orange-100 text-orange-800">Diabetes</span>
+                    <span class="bg-orange-50 p-2 rounded border border-orange-100 text-orange-800">Joint Problems</span>
+                    <span class="bg-orange-50 p-2 rounded border border-orange-100 text-orange-800">Cancer</span>
+                </div>
+                <div class="mt-4 p-3 bg-blue-50 rounded text-xs text-blue-700">
+                    Factors determining energy needs: <strong>Age, Gender, Occupation, Activity Level.</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- Body Mass Index (BMI) Section -->
+        <section class="space-y-8">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold text-slate-800">Body Mass Index (BMI)</h2>
+                <div class="h-1 w-24 bg-purple-500 mx-auto mt-2 rounded-full"></div>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- BMI Info & Graph -->
+                <div class="card p-6 space-y-6">
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-700 mb-2">What is BMI?</h3>
+                        <p class="text-gray-700 leading-relaxed mb-4">
+                            BMI is the weight of a person in kg divided by the square of the person’s height in metres. 
+                            There is a correlation (link) between BMI and body fat even though it does not directly measure it.
+                        </p>
+                        
+                        <!-- Calculation Formula -->
+                        <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 text-center mb-4">
+                            <p class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Formula</p>
+                            <p class="text-xl font-bold text-slate-800">
+                                BMI = mass (kg) / height (m)<sup>2</sup>
+                            </p>
+                        </div>
+
+                        <p class="p-3 bg-purple-50 border-l-4 border-purple-400 text-purple-900 font-medium">
+                            A person with BMI greater than 30kg/m² is deemed obese.
+                        </p>
+                    </div>
+
+                    <!-- BMI Graph SVG -->
+                    <div class="relative bg-slate-50 p-4 rounded-xl border border-slate-200 overflow-hidden">
+                        <h4 class="text-center text-sm font-bold text-slate-600 mb-2">BMI Classification Graph</h4>
+                        <svg viewBox="0 0 400 320" class="w-full h-auto">
+                            <!-- Background Zones -->
+                            <rect x="60" y="20" width="310" height="230" fill="#f0abfc" /> <!-- Obese -->
+                            <polygon points="60,250 370,250 370,100 60,210" fill="#bae6fd" /> <!-- Overweight -->
+                            <polygon points="60,250 370,250 370,160 60,230" fill="#bef264" /> <!-- Healthy -->
+                            <polygon points="60,250 370,250 370,220 60,245" fill="#60a5fa" /> <!-- Underweight -->
+
+                            <!-- Grid Lines (Light) -->
+                            <g stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2,2">
+                                <line x1="60" y1="209" x2="370" y2="209" /> <!-- 40kg -->
+                                <line x1="60" y1="188" x2="370" y2="188" /> <!-- 50kg -->
+                                <line x1="60" y1="167" x2="370" y2="167" /> <!-- 60kg -->
+                                <line x1="60" y1="146" x2="370" y2="146" /> <!-- 70kg -->
+                                <line x1="60" y1="125" x2="370" y2="125" /> <!-- 80kg -->
+                                <line x1="60" y1="104" x2="370" y2="104" /> <!-- 90kg -->
+                                <line x1="60" y1="83" x2="370" y2="83" /> <!-- 100kg -->
+                                <line x1="60" y1="62" x2="370" y2="62" /> <!-- 110kg -->
+                                <line x1="60" y1="41" x2="370" y2="41" /> <!-- 120kg -->
+                                
+                                <line x1="122" y1="250" x2="122" y2="20" /> <!-- 150cm -->
+                                <line x1="184" y1="250" x2="184" y2="20" /> <!-- 160cm -->
+                                <line x1="246" y1="250" x2="246" y2="20" /> <!-- 170cm -->
+                                <line x1="308" y1="250" x2="308" y2="20" /> <!-- 180cm -->
+                            </g>
+
+                            <!-- Axes -->
+                            <line x1="60" y1="20" x2="60" y2="250" stroke="#475569" stroke-width="2" />
+                            <line x1="60" y1="250" x2="370" y2="250" stroke="#475569" stroke-width="2" />
+
+                            <!-- X Axis Labels (Height) -->
+                            <g text-anchor="middle" font-size="9" fill="#64748b">
+                                <text x="60" y="265">140</text>
+                                <text x="122" y="265">150</text>
+                                <text x="184" y="265">160</text>
+                                <text x="246" y="265">170</text>
+                                <text x="308" y="265">180</text>
+                                <text x="370" y="265">190</text>
+                            </g>
+                            <text x="215" y="285" text-anchor="middle" font-size="11" font-weight="bold" fill="#475569">Height (cm)</text>
+
+                            <!-- Y Axis Labels (Weight) -->
+                            <g text-anchor="end" font-size="9" fill="#64748b">
+                                <text x="55" y="253">30</text>
+                                <text x="55" y="232">40</text>
+                                <text x="55" y="211">50</text>
+                                <text x="55" y="190">60</text>
+                                <text x="55" y="169">70</text>
+                                <text x="55" y="148">80</text>
+                                <text x="55" y="127">90</text>
+                                <text x="55" y="106">100</text>
+                                <text x="55" y="85">110</text>
+                                <text x="55" y="64">120</text>
+                                <text x="55" y="43">130</text>
+                                <text x="55" y="22">140+</text>
+                            </g>
+                            <text x="20" y="135" text-anchor="middle" font-size="11" font-weight="bold" fill="#475569" transform="rotate(-90, 20, 135)">Weight (kg)</text>
+
+                            <!-- Legend -->
+                            <g transform="translate(275, 175)">
+                                <rect width="8" height="8" fill="#f0abfc" /> <text x="12" y="7" font-size="9">Obese</text>
+                                <rect y="12" width="8" height="8" fill="#bae6fd" /> <text x="12" y="19" font-size="9">Overweight</text>
+                                <rect y="24" width="8" height="8" fill="#bef264" /> <text x="12" y="31" font-size="9">Healthy</text>
+                                <rect y="36" width="8" height="8" fill="#60a5fa" /> <text x="12" y="43" font-size="9">Underweight</text>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- BMI Interactive Task -->
+                <div class="card p-6 bg-slate-50 border-2 border-dashed border-slate-300">
+                    <h3 class="text-xl font-bold text-slate-800 mb-4"><i class="fas fa-tasks mr-2 text-purple-600"></i>BMI Task</h3>
+                    <div class="p-4 bg-white rounded-lg shadow-sm border border-slate-200 mb-6">
+                        <p class="font-semibold text-slate-700">Scenario:</p>
+                        <p class="text-slate-600">Calculate the BMI for a person with mass <strong>90kg</strong> and height <strong>175cm</strong>.</p>
+                    </div>
+
+                    <div class="space-y-6">
+                        <!-- Q1 -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">1. What is their BMI? (round to 1 decimal place)</label>
+                            <div class="flex gap-2">
+                                <input type="number" step="0.1" id="ans-bmi" class="w-32 p-2 rounded border border-slate-300 outline-none focus:ring-2 focus:ring-purple-500">
+                                <button onclick="checkBMIValue()" class="bg-purple-600 text-white px-4 rounded hover:bg-purple-700 transition font-bold">Check</button>
+                            </div>
+                            <p id="fb-bmi" class="text-sm mt-2 font-medium"></p>
+                        </div>
+
+                        <!-- Q2 -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">2. Which category does this person fall into?</label>
+                            <select id="ans-cat" onchange="checkBMICategory()" class="w-full p-2 rounded border border-slate-300 outline-none focus:ring-2 focus:ring-purple-500">
+                                <option value="">Select Category...</option>
+                                <option value="underweight">Underweight</option>
+                                <option value="healthy">Healthy weight</option>
+                                <option value="overweight">Overweight</option>
+                                <option value="obese">Obese</option>
+                            </select>
+                            <p id="fb-cat" class="text-sm mt-2 font-medium"></p>
+                        </div>
+
+                        <!-- Q3 -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">3. What can they do to move to a healthy weight?</label>
+                            <textarea id="ans-tip" class="w-full p-2 rounded border border-slate-300 outline-none focus:ring-2 focus:ring-purple-500" rows="2" placeholder="Enter your suggestions..."></textarea>
+                            <button onclick="checkBMITip()" class="mt-2 bg-slate-700 text-white px-4 py-1 rounded hover:bg-slate-800 transition text-sm">Submit Analysis</button>
+                            <p id="fb-tip" class="text-sm mt-2 font-medium"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tools: Calculators (Old section retained for utility) -->
+        <section class="grid md:grid-cols-2 gap-8">
+            <!-- BMI Calculator Tool -->
+            <div class="card p-6 bg-slate-800 text-white">
+                <h3 class="text-xl font-bold mb-4 text-blue-400"><i class="fas fa-calculator mr-2"></i>Quick BMI Calculator</h3>
+                <p class="text-xs opacity-80 mb-4">Check any height and mass.</p>
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-xs uppercase opacity-70">Mass (kg)</label>
+                        <input type="number" id="bmi-mass" placeholder="e.g. 70" class="w-full bg-slate-700 p-2 rounded border border-slate-600 text-white outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase opacity-70">Height (cm)</label>
+                        <input type="number" id="bmi-height" placeholder="e.g. 170" class="w-full bg-slate-700 p-2 rounded border border-slate-600 text-white outline-none">
+                    </div>
+                    <button onclick="calculateBMI()" class="w-full bg-blue-500 hover:bg-blue-600 py-2 rounded font-bold transition">Calculate Result</button>
+                    <div id="bmi-result" class="mt-4 p-4 rounded text-center text-lg font-bold bg-slate-700 hidden"></div>
+                </div>
+            </div>
+
+            <!-- Energy Challenge -->
+            <div class="card p-6 bg-blue-900 text-white">
+                <h3 class="text-xl font-bold mb-4 text-blue-300"><i class="fas fa-bolt mr-2"></i>Energy Intake Task</h3>
+                <div class="text-xs opacity-80 mb-4">
+                    UK Average: Men (9720 kJ) / Women (6870 kJ).<br>
+                    Food: Rice Pudding (420 kJ per can)
+                </div>
+                <div class="space-y-4">
+                    <p class="text-sm">How many cans of rice pudding should <strong>Mr. Kay</strong> eat to meet his daily intake (9720 kJ)?</p>
+                    <div class="flex gap-2">
+                        <input type="number" id="cans-input" placeholder="Enter estimate" class="flex-grow bg-blue-800 p-2 rounded border border-blue-700 outline-none">
+                        <button onclick="checkEnergy()" class="bg-yellow-500 text-blue-900 font-bold px-4 rounded hover:bg-yellow-400 transition">Check</button>
+                    </div>
+                    <div id="energy-feedback" class="text-sm font-medium italic"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Plenary Quiz -->
+        <section class="card p-8 border-t-8 border-blue-600">
+            <h2 class="text-3xl font-bold text-center text-slate-800 mb-2">Plenary: Nutrient Match-up</h2>
+            <p class="text-center text-gray-500 mb-8">Match the function to the correct nutrient. Click a function to match it to the current selected nutrient.</p>
+
+            <div id="quiz-container" class="grid md:grid-cols-2 gap-8">
+                <div class="space-y-4">
+                    <h3 class="font-bold text-lg text-blue-600 uppercase tracking-wide border-b border-blue-100 pb-2">Nutrients</h3>
+                    <div id="nutrient-list" class="flex flex-wrap gap-2">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <h3 class="font-bold text-lg text-emerald-600 uppercase tracking-wide border-b border-emerald-100 pb-2">Functions</h3>
+                    <div id="function-list" class="space-y-2">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center">
+                <button onclick="resetQuiz()" class="text-slate-400 hover:text-slate-600 text-sm font-bold uppercase"><i class="fas fa-redo mr-1"></i> Restart Plenary</button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="mt-20 py-8 border-t border-slate-200 text-center text-gray-400 text-sm">
+        &copy; 2024 Interactive Classroom Resources
+    </footer>
+
+    <script>
+        // BMI Calculation Logic
+        function calculateBMI() {
+            const mass = parseFloat(document.getElementById('bmi-mass').value);
+            const heightCm = parseFloat(document.getElementById('bmi-height').value);
+            if(!mass || !heightCm) return;
+            const heightM = heightCm / 100;
+            const bmi = (mass / (heightM * heightM)).toFixed(1);
+            const resultEl = document.getElementById('bmi-result');
+            resultEl.classList.remove('hidden');
+            let category = ""; let colorClass = "";
+            if (bmi < 18.5) { category = "Underweight"; colorClass = "text-blue-400"; }
+            else if (bmi < 25) { category = "Healthy Weight"; colorClass = "text-green-400"; }
+            else if (bmi < 30) { category = "Overweight"; colorClass = "text-yellow-400"; }
+            else { category = "Obese"; colorClass = "text-red-400"; }
+            resultEl.innerHTML = `BMI: ${bmi} <br> <span class="${colorClass}">${category}</span>`;
+        }
+
+        // BMI Task Marking
+        function checkBMIValue() {
+            const val = document.getElementById('ans-bmi').value;
+            const fb = document.getElementById('fb-bmi');
+            if (val == 29.4) {
+                fb.innerText = "Correct! BMI = 90 / (1.75 * 1.75) = 29.387... rounds to 29.4";
+                fb.className = "text-sm mt-2 font-medium text-emerald-600";
+            } else {
+                fb.innerText = "Try again. Remember height must be in metres (1.75).";
+                fb.className = "text-sm mt-2 font-medium text-red-600";
+            }
+        }
+
+        function checkBMICategory() {
+            const val = document.getElementById('ans-cat').value;
+            const fb = document.getElementById('fb-cat');
+            if (val === "overweight") {
+                fb.innerText = "Correct! Since 29.4 is between 25 and 30, they are Overweight.";
+                fb.className = "text-sm mt-2 font-medium text-emerald-600";
+            } else {
+                fb.innerText = "Incorrect. Check the graph again.";
+                fb.className = "text-sm mt-2 font-medium text-red-600";
+            }
+        }
+
+        function checkBMITip() {
+            const val = document.getElementById('ans-tip').value.toLowerCase();
+            const fb = document.getElementById('fb-tip');
+            const keywords = ["exercise", "diet", "calorie", "sugar", "walk", "active", "food", "healthy"];
+            const match = keywords.some(k => val.includes(k));
+            if (match) {
+                fb.innerText = "Great thinking! Increasing activity (exercise) and choosing healthier food options (less sugar/fat) will help.";
+                fb.className = "text-sm mt-2 font-medium text-emerald-600";
+            } else {
+                fb.innerText = "Try to think about lifestyle changes like diet or exercise.";
+                fb.className = "text-sm mt-2 font-medium text-blue-600";
+            }
+        }
+
+        // Energy Intake Calculation
+        function checkEnergy() {
+            const userInput = parseFloat(document.getElementById('cans-input').value);
+            const correctValue = (9720 / 420).toFixed(1);
+            const feedback = document.getElementById('energy-feedback');
+            if (!userInput) return;
+            if (Math.abs(userInput - correctValue) < 1) {
+                feedback.innerHTML = `Correct! He would need approximately ${correctValue} cans. That's a lot of rice pudding!`;
+                feedback.className = "text-yellow-400 font-bold italic";
+            } else {
+                feedback.innerHTML = `Not quite. 9720 kJ ÷ 420 kJ per can = ${correctValue} cans. Try again?`;
+                feedback.className = "text-red-300 italic";
+            }
+        }
+
+        // Plenary Matching Game
+        const data = [
+            { nutrient: "Carbohydrate", function: "Provide energy" },
+            { nutrient: "Protein", function: "For growth and repair" },
+            { nutrient: "Fats and oils", function: "Stores energy and for insulation" },
+            { nutrient: "Vitamins", function: "Needed in small amount to maintain health. To repair skin and for uptake of calcium" },
+            { nutrient: "Minerals", function: "For strong bones and teeth" },
+            { nutrient: "Fibre", function: "To enable the large intestines to work to be able to free our bowels" },
+            { nutrient: "Water", function: "To hydrate the body to facilitate metabolic processes" }
+        ];
+
+        let selectedNutrient = null;
+        let score = 0;
+
+        function initQuiz() {
+            const nutList = document.getElementById('nutrient-list');
+            const funcList = document.getElementById('function-list');
+            nutList.innerHTML = ''; funcList.innerHTML = '';
+            const shuffledFunctions = [...data].sort(() => Math.random() - 0.5);
+            data.forEach((item, index) => {
+                const btn = document.createElement('button');
+                btn.className = "px-4 py-2 bg-slate-100 hover:bg-blue-100 rounded border border-slate-200 transition font-medium text-slate-700";
+                btn.innerText = item.nutrient; btn.id = `nut-${index}`;
+                btn.onclick = () => selectNutrient(index);
+                nutList.appendChild(btn);
+            });
+            shuffledFunctions.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = "p-3 bg-white border border-emerald-100 rounded hover:border-emerald-400 cursor-pointer transition text-sm text-gray-700";
+                div.innerText = item.function;
+                div.onclick = () => selectFunction(item.function, div);
+                funcList.appendChild(div);
+            });
+        }
+
+        function selectNutrient(index) {
+            document.querySelectorAll('#nutrient-list button').forEach(b => {
+                b.classList.remove('bg-blue-600', 'text-white', 'scale-105');
+                b.classList.add('bg-slate-100', 'text-slate-700');
+            });
+            const btn = document.getElementById(`nut-${index}`);
+            if (btn.classList.contains('strikethrough')) return;
+            btn.classList.add('bg-blue-600', 'text-white', 'scale-105');
+            btn.classList.remove('bg-slate-100', 'text-slate-700');
+            selectedNutrient = data[index];
+        }
+
+        function selectFunction(funcText, element) {
+            if (!selectedNutrient) { alert("Please select a Nutrient from the list first!"); return; }
+            if (element.classList.contains('strikethrough')) return;
+            if (selectedNutrient.function === funcText) {
+                element.classList.add('strikethrough', 'bg-emerald-50');
+                const nutBtn = document.getElementById(`nut-${data.indexOf(selectedNutrient)}`);
+                nutBtn.classList.add('strikethrough', 'opacity-50');
+                nutBtn.classList.remove('bg-blue-600', 'text-white');
+                selectedNutrient = null; score++;
+                if (score === data.length) { alert("Well done! You've matched all the nutrients correctly!"); }
+            } else {
+                element.classList.add('bg-red-100');
+                setTimeout(() => element.classList.remove('bg-red-100'), 500);
+            }
+        }
+
+        function resetQuiz() { score = 0; selectedNutrient = null; initQuiz(); }
+        window.onload = () => { initQuiz(); };
+    </script>
+</body>
+</html>
